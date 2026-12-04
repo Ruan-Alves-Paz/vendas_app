@@ -18,6 +18,25 @@ class CouchbaseService {
     _database ??= await Database.openAsync(databaseName);
   }
 
+  Future<Map<String, dynamic>?> getDocument(
+    String collectionName,
+    String documentId,
+  ) async {
+    final col = await database.createCollection(collectionName);
+    final doc = await col.document(documentId);
+    return doc?.toPlainMap();
+  }
+
+  Future<void> saveDocument(
+    String collectionName,
+    String documentId,
+    Map<String, Object?> data,
+  ) async {
+    final col = await database.createCollection(collectionName);
+    final doc = MutableDocument.withId(documentId, data);
+    await col.saveDocument(doc);
+  }
+
   Future<void> close() async {
     await _database?.close();
   }

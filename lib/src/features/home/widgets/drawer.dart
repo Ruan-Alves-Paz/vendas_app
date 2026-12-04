@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:vendas_app/src/features/settings/settings_viewmodel.dart';
 
@@ -58,6 +57,7 @@ class CustomDrawer extends StatelessWidget {
           const Divider(),
           SwitchListTile(
             title: const Text('Modo Escuro'),
+            subtitle: Text(isDarkMode ? 'Tema escuro ativo' : 'Tema claro ativo'),
             secondary: Icon(
               isDarkMode ? Icons.dark_mode : Icons.light_mode,
             ),

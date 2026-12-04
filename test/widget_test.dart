@@ -24,6 +24,7 @@ void main() {
     final mockResultSet = MockResultSet();
 
     when(() => mockCouchbaseService.database).thenReturn(mockDb);
+    when(() => mockCouchbaseService.getDocument(any(), any())).thenAnswer((_) async => null);
     when(() => mockDb.createCollection(any())).thenAnswer((_) async => mockCol);
     when(() => mockDb.createQuery(any())).thenAnswer((_) async => mockQuery);
     when(() => mockQuery.execute()).thenAnswer((_) async => mockResultSet);
